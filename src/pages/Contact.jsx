@@ -1,4 +1,4 @@
-import { Phone, Mail, MapPin, Clock, Facebook, Twitter, Linkedin } from 'lucide-react'
+import { Phone, Mail, Clock, Facebook, Twitter, Linkedin } from 'lucide-react'
 import PageHeader from '../components/PageHeader'
 import AnimatedSection from '../components/AnimatedSection'
 import SectionHeading from '../components/SectionHeading'
@@ -8,7 +8,7 @@ import { O } from '../content/original'
 import { contactFaqs } from '../content/extra'
 import { useDocTitle } from '../hooks/useDocTitle'
 
-const icons = { Phone, Email: Mail, Address: MapPin, 'Business Hours': Clock }
+const icons = { Phone, Email: Mail, 'Business Hours': Clock }
 
 export default function Contact() {
   const c = O.contact
@@ -67,12 +67,6 @@ export default function Contact() {
             />
           </AnimatedSection>
           <div className="space-y-6 lg:col-span-5">
-            <AnimatedSection delay={0.1}>
-              <div className="overflow-hidden rounded-2xl bg-white shadow-lg">
-                <h2 className="p-6 pb-3 text-xl font-bold text-gray-900">{c.findUs.title}</h2>
-                <iframe title={c.findUs.mapTitle} src={c.findUs.map} loading="lazy" className="h-64 w-full border-0" />
-              </div>
-            </AnimatedSection>
             <AnimatedSection delay={0.15}>
               <div className="rounded-2xl bg-white p-6 shadow-lg">
                 <h2 className="mb-4 text-xl font-bold text-gray-900">{c.followUs}</h2>

@@ -1,37 +1,42 @@
-import { useId } from 'react'
+// Brand logo: the designer-provided SVG artwork (/image/trafarbix-logo.svg and /image/trafarbix-mark.svg).
+// Both files are tightly cropped copies of public/image/5.Trafarbix.svg; the artwork and colours are untouched.
+const LOGO_RATIO = 4548 / 1083
 
-/** Trafarbix mark: a rounded square holding a T whose crossbar turns into a forward arrow. */
+/** The symbol only (square). size = height in px. */
 export function LogoMark({ size = 40, className = '' }) {
-  const id = useId()
   return (
-    <svg
+    <img
+      src="/image/trafarbix-mark.svg"
+      alt=""
+      aria-hidden="true"
       width={size}
       height={size}
-      viewBox="0 0 40 40"
-      className={className}
-      role="img"
-      aria-labelledby={id}
-      focusable="false"
-    >
-      <title id={id}>Trafarbix</title>
-      <rect width="40" height="40" rx="9" fill="#ea580c" />
-      <path d="M9 11h16.5v-4.5L34 13.5l-8.5 7V16H9z" fill="#fff" />
-      <rect x="15.5" y="16" width="5.5" height="16" rx="1.5" fill="#fff" />
-    </svg>
+      className={`block max-w-none ${className}`}
+      decoding="async"
+    />
   )
 }
 
+/**
+ * variant 'color' (default): for light backgrounds, the logo is shown as designed.
+ * variant 'light': for the charcoal footer. The wordmark is black, so the logo sits on a small white plate
+ * instead of being recoloured.
+ * size = height in px; the width follows the aspect ratio.
+ */
 export default function Logo({ variant = 'color', size = 40, className = '' }) {
-  const light = variant === 'light'
-  return (
-    <span className={`inline-flex items-center gap-3 ${className}`}>
-      <LogoMark size={size} />
-      <span
-        className={`font-semibold leading-none tracking-tight ${light ? 'text-white' : 'text-gray-900'}`}
-        style={{ fontSize: size * 0.6 }}
-      >
-        Trafarbix
-      </span>
-    </span>
+  const img = (
+    <img
+      src="/image/trafarbix-logo.svg"
+      alt="Trafarbix"
+      width={Math.round(size * LOGO_RATIO)}
+      height={size}
+      className="block w-auto max-w-none"
+      style={{ height: size }}
+      decoding="async"
+    />
   )
+  if (variant === 'light') {
+    return <span className={`inline-flex items-center rounded-lg bg-white px-3 py-2 ${className}`}>{img}</span>
+  }
+  return <span className={`inline-flex items-center ${className}`}>{img}</span>
 }

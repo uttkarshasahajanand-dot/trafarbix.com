@@ -6,7 +6,6 @@ import { useDocTitle } from '../hooks/useDocTitle'
 
 export default function PrivacyPolicy() {
   useDocTitle('Privacy policy')
-  const address = O.contact.info.find((i) => i.title === 'Address').details.join(', ')
   return (
     <div className="min-h-screen">
       <PageHeader eyebrow={null} title="Privacy" accent="Policy" size="md">
@@ -38,7 +37,6 @@ export default function PrivacyPolicy() {
               <div className="rounded-xl border border-brand-200 bg-brand-50 p-5 text-gray-700">
                 <p><strong>Email:</strong> <a className="text-brand-600 hover:underline" href={`mailto:${brand.email}`}>{brand.email}</a></p>
                 <p><strong>Phone:</strong> {O.privacy.phone}</p>
-                <p><strong>Address:</strong> {address}</p>
               </div>
             </section>
           </div>

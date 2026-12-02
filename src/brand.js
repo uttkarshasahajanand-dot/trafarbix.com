@@ -6,7 +6,6 @@ export const brand = {
   blurb:
     'Traffic acquisition and arbitrage agency. We buy traffic, build the pages that monetise it and scale only what the numbers support.',
   hours: ['Mon - Fri: 9:00 - 18:00', 'Sat: 10:00 - 16:00', 'Sun: closed'],
-  address: 'Updating soon',
 }
 
 export const nav = [
