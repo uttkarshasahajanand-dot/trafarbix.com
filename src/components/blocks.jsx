@@ -42,13 +42,13 @@ export function BulletList({ items, className = '' }) {
 }
 
 /** Big stat tiles. items: [{value,label}] */
-export function StatTiles({ items, cols = 'md:grid-cols-4', dark = false }) {
+export function StatTiles({ items, cols = 'md:grid-cols-2 lg:grid-cols-4', dark = false }) {
   return (
     <div className={`grid gap-8 text-center ${cols}`}>
       {items.map((s, i) => (
         <AnimatedSection key={s.label} delay={0.1 + i * 0.08}>
           <div className={`h-full rounded-2xl p-6 ${dark ? 'bg-white/5' : 'bg-white shadow-lg'}`}>
-            <p className={`mb-2 text-4xl font-extrabold md:text-5xl ${dark ? 'text-brand-400' : 'text-brand-600'}`}>{s.value}</p>
+            <p className={`mb-2 break-words text-4xl font-extrabold xl:text-5xl ${dark ? 'text-brand-400' : 'text-brand-600'}`}>{s.value}</p>
             <p className={dark ? 'text-gray-300' : 'text-gray-600'}>{s.label}</p>
           </div>
         </AnimatedSection>
@@ -58,11 +58,22 @@ export function StatTiles({ items, cols = 'md:grid-cols-4', dark = false }) {
 }
 
 /** Plain titled cards. items: [{title, desc, bullets?, img?}] */
-export function TitledCards({ items, cols = 'md:grid-cols-2 lg:grid-cols-3', center = false }) {
+export function TitledCards({ items, cols, center = false }) {
+  // Default layout: 3 columns on desktop. Use a 6-column track so a final short row is
+  // filled by wider cards (no empty cells): remainder 2 -> last two span half the row each,
+  // remainder 1 -> last four form a 2x2 block. On tablet an odd last card spans both columns.
+  const n = items.length
+  const r = n % 3
+  const spanLg = (i) => {
+    const fromEnd = n - i
+    if ((r === 2 && fromEnd <= 2) || (r === 1 && n >= 4 && fromEnd <= 4)) return 'lg:col-span-3'
+    return 'lg:col-span-2'
+  }
+  const spanMd = (i) => (n % 2 === 1 && i === n - 1 ? 'md:col-span-2' : '')
   return (
-    <div className={`grid gap-8 ${cols}`}>
+    <div className={`grid gap-8 ${cols || 'md:grid-cols-2 lg:grid-cols-6'}`}>
       {items.map((c, i) => (
-        <AnimatedSection key={c.title} delay={0.05 + (i % 3) * 0.1}>
+        <AnimatedSection key={c.title} className={cols ? '' : `${spanMd(i)} ${spanLg(i)}`.trim()} delay={0.05 + (i % 3) * 0.1}>
           <div className={`group h-full overflow-hidden rounded-2xl bg-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${center ? 'text-center' : ''}`}>
             {c.img && (
               <div className="h-44 overflow-hidden bg-gray-100">

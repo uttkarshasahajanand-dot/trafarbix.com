@@ -32,7 +32,7 @@ export default function Contact() {
       {/* Info cards */}
       <section className="bg-white py-16">
         <div className="mx-auto max-w-7xl px-6">
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-8 md:grid-cols-3">
             {c.info.map((i, k) => {
               const Icon = icons[i.title] || Mail
               return (
@@ -43,7 +43,12 @@ export default function Contact() {
                     </div>
                     <h2 className="mb-3 text-xl font-bold text-gray-900">{i.title}</h2>
                     {i.details.map((x) => (
-                      <p key={x} className="font-semibold text-gray-800">{x}</p>
+                      <p key={x} className="font-semibold text-gray-800">{x.includes(': ') ? (
+                          <>
+                            {x.slice(0, x.indexOf(': ') + 1)}{' '}
+                            <span className="whitespace-nowrap">{x.slice(x.indexOf(': ') + 2)}</span>
+                          </>
+                        ) : x}</p>
                     ))}
                     <p className="mt-2 text-sm text-gray-600">{i.description}</p>
                   </div>
