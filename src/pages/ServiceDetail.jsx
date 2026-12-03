@@ -9,8 +9,8 @@ import { useDocTitle } from '../hooks/useDocTitle'
 import NotFound from './NotFound'
 
 const introImages = {
-  'search-arbitrage': { src: 'https://images.unsplash.com/photo-1501504905252-473c47e087f8?q=80&w=1200&auto=format&fit=crop', alt: 'Search arbitrage analytics' },
-  monetisation: { src: 'https://images.unsplash.com/photo-1558522195-e1201b090344?q=80&w=1200&auto=format&fit=crop', alt: 'Monetisation dashboard' },
+  'search-arbitrage': { src: '/images/trafarbix/detailSearch-01.jpg', alt: 'Search arbitrage analytics' },
+  monetisation: { src: '/images/trafarbix/detailMonet-01.jpg', alt: 'Monetisation dashboard' },
 }
 
 export default function ServiceDetail() {

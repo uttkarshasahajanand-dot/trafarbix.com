@@ -160,16 +160,16 @@ export const careerCta = {
   sub: 'Send your resume and portfolio. We’ll reach out when there’s a fit.',
 }
 
-export const aboutCta = { heading: 'Ready to Scale Your Business?', image: 'Our Digital Marketing Team', imageSrc: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&h=400&fit=crop' }
+export const aboutCta = { heading: 'Ready to Scale Your Business?', image: 'Our Digital Marketing Team', imageSrc: '/images/trafarbix/about-01.jpg' }
 
-export const aboutAd = { title: 'Partner Offer', note: 'Ad space — 300x250', label: 'Learn More', href: '/offer', image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&h=300&fit=crop' }
+export const aboutAd = { title: 'Partner Offer', note: 'Ad space — 300x250', label: 'Learn More', href: '/offer', image: '/images/trafarbix/banner-01.jpg' }
 
 export const offer = {
   title: 'Growth & Monetisation Blueprint',
   lead: 'A step-by-step plan to acquire users, increase conversions, and maximize revenue across paid, organic, CRO, and affiliates.',
   whatTitle: 'What you get',
   cta: 'Get Your Blueprint',
-  image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1200&h=700&fit=crop',
+  image: '/images/trafarbix/offer-01.jpg',
   imageAlt: 'Growth Plan',
   bullets: [
     'Audit of current acquisition and analytics (GA4/GTM)',

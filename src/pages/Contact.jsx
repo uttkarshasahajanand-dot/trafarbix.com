@@ -1,5 +1,6 @@
 import { Phone, Mail, Clock, Facebook, Twitter, Linkedin } from 'lucide-react'
 import PageHeader from '../components/PageHeader'
+import ContactMap from '../components/ContactMap'
 import AnimatedSection from '../components/AnimatedSection'
 import SectionHeading from '../components/SectionHeading'
 import DemoForm from '../components/DemoForm'
@@ -67,6 +68,12 @@ export default function Contact() {
             />
           </AnimatedSection>
           <div className="space-y-6 lg:col-span-5">
+            <AnimatedSection delay={0.1}>
+              <div className="rounded-2xl bg-white p-6 shadow-lg">
+                <h2 className="mb-4 text-xl font-bold text-gray-900">Find Us</h2>
+                <ContactMap className="rounded-lg border border-gray-200" />
+              </div>
+            </AnimatedSection>
             <AnimatedSection delay={0.15}>
               <div className="rounded-2xl bg-white p-6 shadow-lg">
                 <h2 className="mb-4 text-xl font-bold text-gray-900">{c.followUs}</h2>

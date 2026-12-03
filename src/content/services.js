@@ -167,23 +167,21 @@ const base = [
   },
 ]
 
-const U = (id, w = 640, h = 400) => `https://images.unsplash.com/${id}?w=${w}&h=${h}&fit=crop&auto=format&q=70`
-
 const extra = {
   'search-arbitrage': {
-    image: U('photo-1551650975-87deedd944c3'),
+    image: '/images/trafarbix/svc-search.jpg',
     highlights: ['Topic-led results pages', 'Capped test budgets', 'Click-level tracking', 'Policy checks before launch'],
   },
   'social-media-marketing': {
-    image: U('photo-1611224923853-80b023f02d71'),
+    image: '/images/trafarbix/svc-social.jpg',
     highlights: ['Platform-native creative', 'Audience and creative test grids', 'Pixel and event setup', 'Regular creative refresh'],
   },
   monetisation: {
-    image: U('photo-1554224155-6726b3ff858f'),
+    image: '/images/trafarbix/svc-money.jpg',
     highlights: ['Review of layouts and partners', 'Controlled placement tests', 'Tag and speed clean-up', 'Revenue by page and source'],
   },
   digitalmarketing: {
-    image: U('photo-1551288049-bebda4e38f71'),
+    image: '/images/trafarbix/svc-digital.jpg',
     highlights: ['Analytics and tagging review', 'Search content planning', 'Conversion testing', 'Plain-language reporting'],
   },
 }
@@ -193,8 +191,8 @@ export const services = base.map((s) => ({ ...s, ...extra[s.slug] }))
 export const getService = (slug) => services.find((s) => s.slug === slug)
 
 export const stockImages = {
-  desk: U('photo-1498050108023-c5249f4df085', 800, 520),
-  analytics: U('photo-1460925895917-afdab827c52f', 800, 520),
-  team: U('photo-1551650975-87deedd944c3', 800, 520),
-  growth: U('photo-1559136555-9303baea8ebd', 800, 520),
+  desk: '/images/trafarbix/stock-desk.jpg',
+  analytics: '/images/trafarbix/stock-analytics.jpg',
+  team: '/images/trafarbix/stock-team.jpg',
+  growth: '/images/trafarbix/stock-growth.jpg',
 }
